@@ -31,7 +31,7 @@ spec:
         runAsUser: 10001
       containers:
         - name: rules
-          image: ghcr.io/dimachmel/rules:bootstrap
+          image: ghcr.io/dimachmel/rules:8fb46dcb8cdaffaf0662853948244dd461f2a3a0
           ports:
             - containerPort: 8090
           env:
