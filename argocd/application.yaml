@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rules
+  namespace: argocd
+  labels:
+    org.bstu.course: RSIOT
+    org.bstu.variant: "10"
+    org.bstu.slug: 241337-v10
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/dimachmel/rsiot-gitops10.git
+    targetRevision: main
+    path: infra
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops10
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rules
+  namespace: gitops10
+  labels:
+    app: rules
+    org.bstu.course: RSIOT
+    org.bstu.variant: "10"
+    org.bstu.slug: 241337-v10
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rules
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: rules
+        org.bstu.course: RSIOT
+        org.bstu.variant: "10"
+        org.bstu.slug: 241337-v10
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: rules
+          image: ghcr.io/dimachmel/rules:bootstrap
+          ports:
+            - containerPort: 8090
+          env:
+            - name: ALERT_THRESHOLD_C
+              valueFrom:
+                configMapKeyRef:
+                  name: rules-config
+                  key: ALERT_THRESHOLD_C
+          readinessProbe:
+            httpGet: {path: /health/ready, port: 8090}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health/live, port: 8090}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: 300m, memory: 128Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
