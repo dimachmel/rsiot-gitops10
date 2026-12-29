@@ -26,7 +26,7 @@ def route(path, query):
     if path == "/health/ready":
         return 200, {"status": "ready"}
     if path == "/":
-        return 200, {"service": "rules", "version": VERSION,
+        return 200, {"service": "rules", "release": 2, "version": VERSION,
                      "pod": socket.gethostname()}
     if path == "/api/evaluate":
         try:
