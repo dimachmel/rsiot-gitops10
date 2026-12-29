@@ -31,7 +31,7 @@ spec:
         runAsUser: 10001
       containers:
         - name: rules
-          image: ghcr.io/dimachmel/rules:bc246bc3200731ab3872d8ec165b47cc72309c19
+          image: broken
           ports:
             - containerPort: 8090
           env:
